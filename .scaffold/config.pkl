@@ -5,8 +5,9 @@ import "package://github.com/pantheon-org/pantheon-scaffold/releases/download/v0
 
 options {
   ecosystem = "rust"
-  reviewBot = "coderabbit"
-  updater = "dependabot"
+  reviewBot = "pr-agent"
+  updater = "renovate"
+  dependencyDashboard = true
   toolchain = "1.96.1"
   skills = true
   skillName = "adr-creator"
