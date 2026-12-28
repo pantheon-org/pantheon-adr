@@ -5,17 +5,18 @@ bundled `adr-creator` agent skill. See `README.md` for what it does and how it i
 
 ## Layout
 
-- `crates/adr/`: the only workspace member. `src/lib.rs` documents each module; `tests/integration.rs` holds the
-  integration tests; `docs/design/` holds the design notes.
-- `skills/adr-creator/`: the skill (`SKILL.md`, `references/`, `evals/`, and `assets/`, which holds the record
-  template `assets/adr.yaml` and the frontmatter schema `assets/adr-frontmatter.schema.json`). `build.rs`
-  embeds it in the binary, so a change here changes the binary.
-- `.github/workflows/`: CI. `rust-ci.yml` is the source of truth for what must pass.
+- `crates/adr/`: the only workspace member. `crates/adr/src/lib.rs` documents each module;
+  `crates/adr/tests/integration.rs` holds the integration tests; `docs/design/` holds the design notes.
+- `skills/adr-creator/`: the skill (`skills/adr-creator/SKILL.md`, `references/`, `evals/`, and `assets/`, which holds
+  the record template `skills/adr-creator/assets/adr.yaml` and the frontmatter schema
+  `skills/adr-creator/assets/adr-frontmatter.schema.json`). `crates/adr/build.rs` embeds it in the binary, so a change
+  here changes the binary.
+- `.github/workflows/`: CI. `.github/workflows/ci-testing.yml` is the source of truth for what must pass.
 - `.context/`: gitignored working state. Never commit it.
 
 ## Commands
 
-Tools are pinned in `mise.toml` (`mise install` sets them up and installs the git hooks).
+Tools are pinned in `.mise.toml` (`mise install --include-lazy` sets them up and installs the git hooks).
 
 ```bash
 cargo fmt --all --check
@@ -44,9 +45,9 @@ the "passed" counts.
   findings are listed in `.github/zizmor.yml` (matched by line and column) and `.github/actionlint.yaml`. After
   `dist generate`, re-run both linters and update the line numbers if they moved.
 - Markdown is linted by rumdl with `.rumdl.toml`. Shell scripts must pass shellcheck.
-- The Rust toolchain version is set in `rust-toolchain.toml` (the source of truth), `mise.toml`, `rust-ci.yml` and
-  `cargo-deny.yml`, with `rust-version` in `Cargo.toml` as its major.minor. Change them together:
-  `.github/scripts/check-toolchain-version.sh` runs in `rust-ci.yml` and fails if they differ.
+- The Rust toolchain version is set in `rust-toolchain.toml` (the source of truth), `.mise.toml`, `.github/workflows/ci-testing.yml` and
+  `.github/workflows/scan-cargo-deny.yml`, with `rust-version` in `Cargo.toml` as its major.minor. Change them together:
+  `.github/scripts/check-toolchain-version.sh` runs in `.github/workflows/ci-testing.yml` and fails if they differ.
 - The `pahdk-*` dependencies are pinned in the root `Cargo.toml`, to a git tag. Both crates must share one pin.
 - State is stored under `$XDG_DATA_HOME/tekhne/adr` (or `~/.local/share/tekhne/adr`). Keep that path.
 - Behaviour is a pure function of on-disk content plus an injectable "today", so tests need no clock.
